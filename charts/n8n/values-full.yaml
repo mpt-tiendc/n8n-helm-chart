@@ -15,12 +15,28 @@ imagePullSecrets:
 main:
   config:
     n8n:
+      host: *hostname
+      port: 5678
+      protocol: https
+      proxy_hops: 1
       editor_base_url: *url
+      basic_auth:
+        active: true
+        user: admin
+      runners:
+        enabled: true
+      block_env_access_in_node: false
+      git_node_disable_bare_repos: true
+      enforce_settings_file_permissions: true
     executions_mode: queue
+    offload_manual_executions_to_workers: true
+    executions_data_prune: true
+    executions_data_max_age: 168
     db:
       type: postgresdb
       postgresdb:
         host: db-rw
+        database: n8n
         user: n8n
 #        password: password is read from cnpg db-app secretKeyRef
         pool:
@@ -42,6 +58,8 @@ main:
   secret:
     n8n:
       encryption_key: "<your-secure-encryption-key>"
+      basic_auth:
+        password: "<change-me>"
   extraEnv: &extraEnv
     DB_POSTGRESDB_PASSWORD:
       valueFrom:
